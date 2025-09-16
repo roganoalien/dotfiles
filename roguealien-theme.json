@@ -1,0 +1,180 @@
+{
+	"$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+	"blocks": [
+		{
+			"type": "prompt",
+			"alignment": "left",
+			"segments": [
+				{
+					"properties": {
+						"cache_duration": "none"
+					},
+					"template": "<#43CCEA>\u250c\u2500</>{{ if .SSHSession }} \ueba9 {{ end }}{{ if .Root }} sudo{{ end }} {{ .UserName }} /",
+					"foreground": "#51597D",
+					"type": "session",
+					"style": "plain"
+				},
+				{
+					"properties": {
+						"cache_duration": "none",
+						"macos": "\uf179",
+						"windows": "\ue62a"
+					},
+					"template": " {{ .Icon }}",
+					"foreground": "#51597D",
+					"type": "os",
+					"style": "plain"
+				},
+				{
+					"properties": {
+						"cache_duration": "none"
+					},
+					"template": " <#51597D>/</> node {{ .Full }}",
+					"foreground": "#3EC669",
+					"type": "node",
+					"style": "plain"
+				},
+				{
+					"properties": {
+						"cache_duration": "none",
+						"fetch_version": true,
+						"display_mode": "files",
+						"files": ["go.mod", "go.work"],
+						"extensions": ["*.go", "go.mod", "go"]
+					},
+					"leading_diamond": " <#51597D>/</> ",
+					"template": " \ue627 go [{{ .Full }}]",
+					"foreground": "#00ADD8",
+					"type": "go",
+					"style": "diamond"
+				},
+				{
+					"properties": {
+						"cache_duration": "none"
+					},
+					"leading_diamond": " <#51597D>/</> ",
+					"template": " python {{ .Full }}",
+					"foreground": "#656D91",
+					"type": "python",
+					"style": "diamond"
+				},
+				{
+					"properties": {
+						"cache_duration": "none",
+						"fetch_version": true,
+						"display_mode": "files"
+					},
+					"leading_diamond": " <#51597D>/</> ",
+					"template": " bun {{ .Full }} ",
+					"foreground": "#fbf0df",
+					"type": "bun",
+					"style": "diamond"
+				},
+				{
+					"properties": {
+						"cache_duration": "none"
+					},
+					"leading_diamond": " <#51597D>/</> ",
+					"template": " php {{ .Full }}",
+					"foreground": "#656D91",
+					"type": "php",
+					"style": "diamond"
+				},
+				{
+					"properties": {
+						"cache_duration": "none"
+					},
+					"leading_diamond": " <#51597D>/</> ",
+					"template": " angular {{ .Full }}",
+					"foreground": "#656D91",
+					"type": "angular",
+					"style": "diamond"
+				},
+				{
+					"properties": {
+						"cache_duration": "none"
+					},
+					"leading_diamond": " <#51597D>/</> ",
+					"template": " react {{ .Full }}",
+					"foreground": "#656D91",
+					"type": "react",
+					"style": "diamond"
+				}
+			]
+		},
+		{
+			"type": "prompt",
+			"alignment": "left",
+			"segments": [
+				{
+					"properties": {
+						"cache_duration": "none",
+						"folder_separator_icon": " \uf460 ",
+						"hide_root_location": false,
+						"home_icon": " ~",
+						"mapped_locations": {
+							"~/git_aeromexico": " \udb80\udc1d amx",
+							"~/git_projects": " \uf092 projects"
+						},
+						"mapped_locations_enabled": true,
+						"max_depth": 3,
+						"style": "agnoster_short"
+					},
+					"template": "\u2514\u2500 \uf07b {{ .Path }} ",
+					"foreground": "#43CCEA",
+					"type": "path",
+					"style": "plain"
+				},
+				{
+					"properties": {
+						"branch_ahead_icon": "\u2191",
+						"branch_behind_icon": "\u2193",
+						"branch_gone_icon": "\u2262",
+						"branch_icon": "\ue725 ",
+						"branch_identical_icon": "\u25cf",
+						"branch_max_length": 15,
+						"cache_duration": "none",
+						"cherry_pick_icon": "\ue29b",
+						"codecommit_icon": "\uf270",
+						"commit_icon": "\uf417",
+						"fetch_stash_count": true,
+						"fetch_status": true,
+						"fetch_upstream_icon": true,
+						"fetch_user": true,
+						"git_icon": "\ue5fb",
+						"github_icon": "\uf408",
+						"gitlab_icon": "\uf296",
+						"merge_icon": "\ue727",
+						"no_commits_icon": "\uf594",
+						"rebase_icon": "\ue728",
+						"revert_icon": "\uf0e2"
+					},
+					"leading_diamond": "<#51597D>\uf460</> ",
+					"template": "{{if .Working.Changed }}<red>{{ end }}{{ if .Staging.Changed }}<yellow>{{ end }}{{ if or .Behind .Ahead }}<magenta>{{ end }}{{ .UpstreamIcon }} {{ .HEAD }} {{if .BranchStatus }}{{ .BranchStatus }}{{ end }} {{ if .Working.Changed }}{{ if not .Working.Added }}\uf044 {{ .Working.Untracked }}{{ end }}{{ end }}{{ if .Staging.Changed }}\udb85\udd17 {{ .Staging }}{{ end }}</>",
+					"foreground": "green",
+					"type": "git",
+					"style": "diamond"
+				}
+			],
+			"newline": true
+		},
+		{
+			"type": "prompt",
+			"alignment": "left",
+			"segments": [
+				{
+					"properties": {
+						"cache_duration": "none"
+					},
+					"template": "{{ if .Root }}#{{else}} ⚡{{end}}",
+					"foreground": "#43CCEA",
+					"type": "text",
+					"style": "plain"
+				}
+			],
+			"newline": true
+		}
+	],
+	"version": 3,
+	"final_space": true
+}
